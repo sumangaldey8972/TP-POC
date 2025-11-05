@@ -1,0 +1,46 @@
+const mongoose = require("mongoose");
+
+const assignmentSchema = new mongoose.Schema({
+    GRSReferenceNo: { type: String, required: true, unique: true },
+    TransactionType: { type: String },
+    IECode: { type: String },
+    TransactionStatus: { type: String },
+    AuthoriserRemarks: { type: String },
+    SendersReference: { type: String },
+    CreditAdviceValueDate: { type: String },
+    Currency: { type: String },
+    Amount: { type: String },
+    USDEquivalent: { type: String },
+    CreditAdviceNostro: { type: String },
+    OrderingCustomer: { type: String },
+    OrderingCustomerDetails: { type: String },
+    OrderingInstitution: { type: String },
+    SendersCorrespondent: { type: String },
+    BeneficiaryCustomer: { type: String },
+    BeneficiaryCustomerDetails: { type: String },
+    RemittanceInformation: { type: String },
+    AccountWithInstitution: { type: String },
+    SenderToReceiverInformation: { type: String },
+    DealAmount: { type: String },
+    ServicingInstitutionReference: { type: String },
+    ReferenceNumber: { type: String },
+    ValueDate: { type: String },
+    SupplementaryDetails: { type: String },
+    Nostro: { type: String },
+    InformationToAccountOwner: { type: String },
+    AccountNumber: { type: String },
+    AccountDescription: { type: String },
+    BillID: { type: String },
+    OutstandingAmount: { type: String },
+    OtherPartyDetails: { type: String },
+    HUBBranch: { type: String },
+    ChargesBorneBy: { type: String },
+    Remarks: { type: String },
+    OrderingInstitutionCountry: { type: String },
+    OrderingCustomerCountry: { type: String },
+    FATFCountry: { type: String },
+}, {
+    timestamps: true
+});
+
+module.exports = mongoose.model("AssignmentDetails", assignmentSchema);
