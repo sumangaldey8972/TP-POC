@@ -4,7 +4,7 @@ const dotenv = require("dotenv")
 const { app_configuration } = require("./config/app.config")
 const connect_mongodb = require("./connections/mongo.connection")
 const cookieParser = require("cookie-parser")
-const { shippingBillRoutes, sbDetailsRoutes, assignmentDetailsRoutes } = require("./routes")
+const { shippingBillRoutes, sbDetailsRoutes, assignmentDetailsRoutes, manualShippingBillRoutes } = require("./routes")
 
 function setupMiddleware(app) {
     dotenv.config()
@@ -19,6 +19,7 @@ function setupRoutes(app) {
     app.use("/shipping-bill", shippingBillRoutes)
     app.use("/shipping-bill-details", sbDetailsRoutes)
     app.use("/assignment-details", assignmentDetailsRoutes)
+    app.use("/manual-shipping-bills", manualShippingBillRoutes)
 
     app.get("/", (req, res) => {
         return res.send({
