@@ -1,7 +1,17 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-const userModel = require('../models/user.model');
 const { app_configuration } = require('../config/app.config');
+const userModels = require('../models/user.models');
+
+const PO_USER = {
+    email: "rounak@mail.com",
+    password: "tech@2025"
+}
+
+const SO_USER = {
+    email: "jay@mail.com",
+    password: "tech@2025"
+}
 
 async function seed() {
     const uri = app_configuration.MONGO_DETAILS;
@@ -9,22 +19,23 @@ async function seed() {
     await mongoose.connect(uri);
 
 
-    const email = process.env.ADMIN_EMAIL;
-    const pwd = process.env.ADMIN_PASSWORD;
+    const email = SO_USER.email;
+    const pwd = SO_USER.password;
+
     if (!email || !pwd) throw new Error('ADMIN_EMAIL/ADMIN_PASSWORD must be set');
 
 
-    const existing = await userModel.findOne({ email });
+    const existing = await userModels.findOne({ email });
     if (existing) {
-        console.log('Admin already exists');
+        console.log('User already exists');
         process.exit(0);
     }
 
 
     const hash = await bcrypt.hash(pwd, 10);
-    const u = new userModel({ email, passwordHash: hash, role: 'super-admin' });
+    const u = new userModels({ email, passwordHash: hash, role: 'SO' });
     await u.save();
-    console.log('Admin created');
+    console.log('User created');
     process.exit(0);
 }
 
